@@ -1,0 +1,223 @@
+:root {
+  --bg: #0b1d35;
+  --card: #102a45;
+  --ink: #f2ece1;
+  --ink2: #a9b8ca;
+  --gold: #d9bb65;
+  --gold-soft: rgba(217, 187, 101, .16);
+  --line: rgba(217, 187, 101, .24);
+  --font: "Noto Sans Arabic", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --naskh: "Noto Naskh Arabic", "Traditional Arabic", "Geeza Pro", "Al Bayan", serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(1100px 520px at 50% -8%, rgba(217, 187, 101, .12), transparent 62%);
+}
+
+/* شاشة الفتح */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 22vh;
+  background: var(--bg);
+  animation: splash-out .55s ease 1.5s forwards;
+}
+.splash img { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
+.splash-name { margin: 10px 0 0; font-size: 26px; font-weight: 700; color: var(--ink); }
+.splash-tag { margin: 0; font-size: 14px; color: var(--ink2); }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+  position: relative;
+}
+
+.head { display: grid; gap: 14px; margin-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 8px 20px rgba(0, 0, 0, .38); }
+.brand-name { margin: 0; font-size: 25px; font-weight: 700; }
+.brand-sub { margin: 2px 0 0; font-size: 13px; color: var(--ink2); }
+.intro { margin: 0; font-size: 14.5px; line-height: 1.95; color: var(--ink2); }
+
+.note {
+  background: var(--gold-soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: var(--ink);
+}
+.note strong { display: block; margin-bottom: 4px; color: var(--gold); font-size: 13px; }
+
+.install {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #12233a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.pill {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink2);
+  border-radius: 999px;
+  padding: 0 14px;
+  min-height: 42px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.pill.is-on { background: var(--gold); border-color: var(--gold); color: #12233a; font-weight: 700; }
+
+.picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.picker .pill { font-size: 13px; min-height: 40px; padding: 0 12px; }
+
+.dhikr-name {
+  font-family: var(--naskh);
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  margin: 22px 0 14px;
+}
+
+.tap {
+  display: block;
+  margin: 0 auto;
+  width: 240px;
+  height: 240px;
+  max-width: 74vw;
+  max-height: 74vw;
+  padding: 10px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: conic-gradient(var(--gold) calc(var(--p, 0) * 1%), rgba(217, 187, 101, .16) 0);
+  transition: transform .08s ease;
+  touch-action: manipulation;
+}
+.tap:active { transform: scale(.975); }
+.tap:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.tap-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--card);
+}
+.tap-count { font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.tap-of { font-size: 15px; color: var(--ink2); }
+.tap-hint { font-size: 13px; color: var(--ink2); margin-top: 8px; text-align: center; padding: 0 12px; }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 20px 0 22px; }
+.ghost {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink2);
+  border-radius: 999px;
+  min-height: 42px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.meta { font-size: 13.5px; color: var(--ink2); }
+
+.progress { display: grid; gap: 10px; margin-bottom: 20px; }
+.progress-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14.5px; }
+.bar { height: 6px; border-radius: 999px; background: rgba(217, 187, 101, .18); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--gold); border-radius: 999px; transition: width .2s ease; }
+
+.list { display: grid; gap: 14px; }
+.item {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  background: rgba(16, 42, 69, .55);
+}
+.item.is-done { border-color: var(--gold); }
+.text {
+  margin: 0;
+  font-family: var(--naskh);
+  font-size: 19px;
+  line-height: 2.1;
+  color: var(--ink);
+}
+.item-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.badge { font-size: 13px; color: var(--ink2); }
+.counter {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.counter.is-on { background: var(--gold); border-color: var(--gold); color: #12233a; font-weight: 700; }
+.source { font-size: 13px; color: var(--ink2); }
+.source summary { cursor: pointer; min-height: 28px; display: flex; align-items: center; }
+.source p { margin: 6px 0 0; line-height: 1.95; }
+
+.foot {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--ink2);
+}
+
+@media (min-width: 560px) {
+  .tap { width: 280px; height: 280px; }
+  .tap-count { font-size: 76px; }
+  .brand-name { font-size: 30px; }
+}
+@media (max-width: 360px) {
+  .pill { font-size: 13px; padding: 0 10px; }
+}
