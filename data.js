@@ -1,3 +1,7 @@
+/*
+  © 2026 مصطفي هاني شردي (Mustafa Hany Sherdy) — كل الحقوق محفوظة.
+  هذا الملف مِلك صاحبه، ومحمي بملف LICENSE في جذر المستودع.
+*/
 var ADHKAR = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
