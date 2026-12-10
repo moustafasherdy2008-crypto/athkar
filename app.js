@@ -307,7 +307,7 @@
     splash.addEventListener('click', function () { splash.style.display = 'none'; });
     window.setTimeout(function () {
       if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-    }, 2400);
+    }, 2900);
   }
 
   var installButton = document.getElementById('install');

@@ -1,4 +1,4 @@
-var CACHE = 'athkar-v2';
+var CACHE = 'athkar-v3';
 var ASSETS = [
   './',
   'index.html',
@@ -7,6 +7,7 @@ var ASSETS = [
   'data.js',
   'manifest.webmanifest',
   'logo-256.png',
+  'splash.jpg',
   'icon-32.png',
   'icon-192.png',
   'icon-512.png',
