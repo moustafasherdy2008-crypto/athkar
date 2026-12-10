@@ -58,6 +58,7 @@ body::before {
 .brand-name { margin: 0; font-size: 25px; font-weight: 700; }
 .brand-sub { margin: 2px 0 0; font-size: 13px; color: var(--ink2); }
 .intro { margin: 0; font-size: 14.5px; line-height: 1.95; color: var(--ink2); }
+.dua { margin: 10px 0 0; font-size: 15px; font-weight: 700; color: var(--gold); text-align: center; letter-spacing: .2px; }
 
 .note {
   background: var(--gold-soft);
